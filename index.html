@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>طلب حقيبة USB متعددة الجيوب</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #ff6a00;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: red;
+      color: white;
+      padding: 5px 12px;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 10;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #e74c3c;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .delivery-info {
+      background-color: #fef2e0;
+      border: 1px solid #ffc107;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .btn {
+      background-color: #ff6a00;
+      color: white;
+      padding: 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background-color: #e65b00;
+    }
+
+    .thank-you {
+      display: none;
+      padding: 15px;
+      background-color: #d4edda;
+      border: 1px solid #28a745;
+      color: #155724;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #777;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>👜 اطلب حقيبتك الآن!</h1>
+  <p>عرض محدود - تخفيض استثنائي!</p>
+</header>
+
+<div class="container">
+  <div class="badge">🔻 -53%</div>
+
+  <img src="https://dz.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/76/476185/1.jpg?6603" alt="حقيبة متعددة الجيوب" />
+
+  <h2>حقيبة متعددة الجيوب مع مدخل USB</h2>
+
+  <p class="price">
+    <span style="text-decoration: line-through; color: gray;">3,300 دج</span>
+    <strong style="color: #e74c3c;"> 1,550 دج</strong>
+    <span style="color: green; font-weight: bold;">🔥 سعر هايل!</span>
+  </p>
+
+  <div class="delivery-info">
+    🚚 <strong>مصاريف التوصيل:</strong><br>
+    🔸 450 دج إلى قسنطينة وبلدياتها<br>
+    🔸 250 دج إلى نقطة الربط<br>
+    ✅ الدفع عند الاستلام
+  </div>
+
+  <form id="order-form" action="https://docs.google.com/forms/d/e/1FAIpQLSetKAA4qBsNcY8dktktSvQvzz-NpihLtrq2yPNV6YCRAxug2A/formResponse" method="POST" target="hidden_iframe" onsubmit="showMessage()">
+
+    <div class="form-group">
+      <label for="fullname">الاسم الكامل:</label>
+      <input type="text" name="entry.2042321900" id="fullname" required />
+    </div>
+
+    <div class="form-group">
+      <label for="phone">رقم الهاتف:</label>
+      <input type="tel" name="entry.1459364091" id="phone" required />
+    </div>
+
+    <div class="form-group">
+      <label for="delivery-type">نوع التوصيل:</label>
+      <select name="entry.1234567890" id="delivery-type" required>
+        <option value="">اختر نوع التوصيل</option>
+        <option value="توصيل إلى العنوان (450 دج)">توصيل إلى العنوان (450 دج)</option>
+        <option value="نقطة الربط (250 دج)">نقطة الربط (250 دج)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="address">العنوان الكامل:</label>
+      <textarea name="entry.1201312308" id="address" rows="3" required></textarea>
+    </div>
+
+    <button type="submit" class="btn">📩 تأكيد الطلب</button>
+  </form>
+
+  <div class="thank-you" id="thank-you-message">
+    ✅ شكراً! تم إرسال طلبك بنجاح، سنتواصل معك قريباً.
+  </div>
+
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+</div>
+
+<footer>
+  © 2025 جميع الحقوق محفوظة - منصة الطلبات الذكية
+</footer>
+
+<script>
+  function showMessage() {
+    setTimeout(() => {
+      document.getElementById("order-form").reset();
+      document.getElementById("thank-you-message").style.display = "block";
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
